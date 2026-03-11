@@ -1,0 +1,230 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  padding: 1.25rem 0;
+  transition: background var(--t-mid), border-color var(--t-mid), padding var(--t-mid);
+  border-bottom: 1px solid transparent;
+}
+
+.header.scrolled {
+  background: rgba(245, 240, 232, 0.94);
+  backdrop-filter: blur(20px);
+  border-color: var(--clr-border);
+  padding: 0.85rem 0;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.logoMono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--clr-navy);
+  color: var(--clr-bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  transition: background var(--t-fast);
+}
+
+.logo:hover .logoMono {
+  background: var(--clr-accent);
+}
+
+.logoName {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+  letter-spacing: -0.01em;
+}
+
+/* Desktop nav */
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.navLink {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--clr-ink-2);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--r-sm);
+  position: relative;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--clr-accent);
+  border-radius: var(--r-full);
+  transition: width var(--t-mid);
+}
+
+.navLink:hover,
+.navLink.active {
+  color: var(--clr-navy);
+}
+
+.navLink.active::after,
+.navLink:hover::after {
+  width: 60%;
+}
+
+/* Right end */
+.navEnd {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.hireCta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--clr-bg);
+  background: var(--clr-navy);
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--r-sm);
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+
+.hireCta:hover {
+  background: var(--clr-accent);
+  transform: translateY(-1px);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px 4px;
+}
+
+.hLine {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--clr-navy);
+  border-radius: 2px;
+  transition: transform var(--t-mid), opacity var(--t-mid);
+  transform-origin: center;
+}
+
+.hLine1Open { transform: translateY(3.25px) rotate(45deg); }
+.hLine2Open { transform: translateY(-3.25px) rotate(-45deg); }
+
+/* Mobile drawer */
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(320px, 85vw);
+  height: 100dvh;
+  background: var(--clr-surface);
+  border-left: 1px solid var(--clr-border);
+  z-index: 190;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  transform: translateX(100%);
+  transition: transform var(--t-mid);
+  will-change: transform;
+}
+
+.drawer.drawerOpen {
+  transform: translateX(0);
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid transparent;
+  transition: color var(--t-fast), border-color var(--t-fast);
+  animation: fadeUp 0.3s ease both;
+}
+
+.drawerLink:hover {
+  color: var(--clr-accent);
+  border-color: var(--clr-border);
+}
+
+.drawerIndex {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--clr-accent);
+  opacity: 0.8;
+}
+
+.drawerEmail {
+  margin-top: var(--sp-8);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--clr-ink-3);
+  word-break: break-all;
+  transition: color var(--t-fast);
+}
+
+.drawerEmail:hover {
+  color: var(--clr-accent);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 23, 20, 0.35);
+  backdrop-filter: blur(4px);
+  z-index: 185;
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .desktopNav { display: none; }
+  .hamburger  { display: flex; }
+}
+
+@media (max-width: 480px) {
+  .logoName { display: none; }
+}

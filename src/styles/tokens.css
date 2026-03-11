@@ -1,0 +1,51 @@
+/* ============================================================
+   DESIGN TOKENS
+   Warm cream editorial palette — refined, confident, unique
+   ============================================================ */
+
+:root {
+  /* Core palette */
+  --clr-bg:          #f5f0e8;       /* warm cream */
+  --clr-bg-alt:      #ede8e0;       /* slightly deeper cream */
+  --clr-surface:     #faf7f2;       /* near-white card surface */
+  --clr-ink:         #1a1714;       /* near-black text */
+  --clr-ink-2:       #4a4540;       /* secondary text */
+  --clr-ink-3:       #8a8480;       /* muted text */
+  --clr-border:      #d8d0c4;       /* soft warm border */
+  --clr-accent:      #c1440e;       /* burnt orange / terracotta */
+  --clr-accent-soft: #c1440e18;
+  --clr-navy:        #1e2d4a;       /* deep navy, used for headings */
+  --clr-white:       #ffffff;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Plus Jakarta Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* Spacing scale */
+  --sp-1:  0.25rem;
+  --sp-2:  0.5rem;
+  --sp-3:  0.75rem;
+  --sp-4:  1rem;
+  --sp-6:  1.5rem;
+  --sp-8:  2rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-24: 6rem;
+
+  /* Radii */
+  --r-sm:   4px;
+  --r-md:   10px;
+  --r-lg:   18px;
+  --r-full: 999px;
+
+  /* Transitions */
+  --ease:   cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 0.18s var(--ease);
+  --t-mid:  0.3s var(--ease);
+
+  /* Shadows */
+  --shadow-sm:  0 1px 4px rgba(26,23,20,0.06);
+  --shadow-md:  0 4px 20px rgba(26,23,20,0.09);
+  --shadow-lg:  0 12px 48px rgba(26,23,20,0.12);
+}

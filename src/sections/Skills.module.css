@@ -1,0 +1,203 @@
+.skills {
+  border-top: 1px solid var(--clr-border);
+  background: var(--clr-bg-alt);
+}
+
+/* Category grid */
+.catGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+/* Card */
+.card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+}
+
+.card.cardVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  border-color: rgba(193, 68, 14, 0.25);
+  box-shadow: var(--shadow-md);
+}
+
+.cardHeader {
+  padding: 1.1rem 1.4rem 0.9rem;
+  border-bottom: 1px solid var(--clr-border);
+  border-left: 3px solid var(--cat-accent, var(--clr-accent));
+  background: var(--clr-bg-alt);
+}
+
+.catLabel {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+  letter-spacing: -0.01em;
+}
+
+.catDesc {
+  font-size: 0.75rem;
+  color: var(--clr-ink-3);
+  margin-top: 0.15rem;
+}
+
+/* Skill bars */
+.barList {
+  padding: 1.1rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.barItem {}
+
+.barMeta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+
+.barName {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--clr-ink);
+}
+
+.barPct {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--clr-accent);
+  font-weight: 500;
+}
+
+.track {
+  height: 4px;
+  background: var(--clr-bg-alt);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--clr-accent) 0%, #e8630a 100%);
+  border-radius: var(--r-full);
+  transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tools */
+.toolsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-lg);
+  margin-bottom: 1rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.toolsRow.toolsVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toolsLabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--clr-ink-3);
+  white-space: nowrap;
+  margin-right: 0.5rem;
+}
+
+.toolChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.toolChip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--clr-ink-2);
+  background: var(--clr-bg-alt);
+  border: 1px solid var(--clr-border);
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--r-full);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+
+.toolChip:hover {
+  border-color: var(--clr-accent);
+  color: var(--clr-accent);
+}
+
+.toolIcon { font-size: 0.9rem; }
+
+/* Flutter note */
+.flutterNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem;
+  background: var(--clr-accent-soft);
+  border: 1px solid rgba(193, 68, 14, 0.15);
+  border-radius: var(--r-md);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.flutterNote.toolsVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.flutterIcon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+
+.flutterTitle {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--clr-accent);
+  margin-bottom: 0.2rem;
+}
+
+.flutterDesc {
+  font-size: 0.85rem;
+  color: var(--clr-ink-2);
+  line-height: 1.6;
+}
+
+.flutterDesc strong {
+  color: var(--clr-navy);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .catGrid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .catGrid { grid-template-columns: 1fr; }
+  .toolsRow { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,287 @@
+.projects {
+  border-top: 1px solid var(--clr-border);
+}
+
+.projectList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Card */
+.card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease),
+    border-color var(--t-mid),
+    box-shadow var(--t-mid);
+}
+
+.card.cardVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  border-color: rgba(193, 68, 14, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Side panel */
+.cardSide {
+  background: var(--clr-navy);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.cardOdd .cardSide {
+  background: var(--clr-accent);
+}
+
+.projectIndex {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(245, 240, 232, 0.2);
+  line-height: 1;
+}
+
+.stackList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stackTag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(245, 240, 232, 0.7);
+  background: rgba(245, 240, 232, 0.08);
+  border: 1px solid rgba(245, 240, 232, 0.12);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+
+/* Card body */
+.cardBody {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cardTop {}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.projectTitle {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--clr-navy);
+  letter-spacing: -0.025em;
+}
+
+.projectSubtitle {
+  font-size: 0.85rem;
+  color: var(--clr-ink-3);
+  margin-top: 0.2rem;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--r-full);
+  border: 1px solid currentColor;
+}
+
+.pulseDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.6s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.5); }
+}
+
+.teamBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--clr-ink-2);
+  background: var(--clr-bg-alt);
+  border: 1px solid var(--clr-border);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--r-full);
+}
+
+.description {
+  font-size: 0.93rem;
+  color: var(--clr-ink-2);
+  line-height: 1.75;
+}
+
+/* Highlights (expandable) */
+.highlights {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s var(--ease);
+}
+
+.highlights.highlightsExpanded {
+  max-height: 400px;
+}
+
+.hlTitle {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clr-ink-3);
+  margin-bottom: 0.65rem;
+}
+
+.hlList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hlItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--clr-ink-2);
+  line-height: 1.5;
+}
+
+.hlItem svg {
+  color: var(--clr-accent);
+  flex-shrink: 0;
+  margin-top: 0.3rem;
+}
+
+/* Card footer */
+.cardFooter {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--clr-border);
+  margin-top: auto;
+}
+
+.myRole {
+  font-size: 0.82rem;
+  color: var(--clr-ink-2);
+  line-height: 1.5;
+  max-width: 480px;
+}
+
+.roleLabel {
+  font-weight: 600;
+  color: var(--clr-navy);
+  margin-right: 0.35rem;
+}
+
+.roleText {
+  color: var(--clr-ink-3);
+}
+
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--clr-accent);
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(193, 68, 14, 0.3);
+  border-radius: var(--r-full);
+  transition: background var(--t-fast), color var(--t-fast);
+  flex-shrink: 0;
+}
+
+.toggleBtn:hover {
+  background: var(--clr-accent-soft);
+}
+
+.toggleArrow {
+  display: inline-block;
+  transition: transform var(--t-mid);
+}
+
+.arrowUp {
+  transform: rotate(180deg);
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+
+  .cardSide {
+    flex-direction: row;
+    align-items: center;
+    padding: 1rem 1.5rem;
+  }
+
+  .cardOdd .cardSide {
+    order: 0;
+  }
+
+  .stackList {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .projectIndex {
+    font-size: 2rem;
+  }
+
+  .titleRow {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,123 @@
+.about {
+  border-top: 1px solid var(--clr-border);
+  background: var(--clr-bg-alt);
+}
+
+/* Header */
+.header {
+  margin-bottom: 3.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.header.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Body grid */
+.body {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* Statement col */
+.statement {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.statement.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--clr-navy);
+  line-height: 1.4;
+  border-left: 3px solid var(--clr-accent);
+  padding-left: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.prose {
+  font-size: 1rem;
+  color: var(--clr-ink-2);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.prose strong {
+  color: var(--clr-navy);
+  font-weight: 600;
+}
+
+/* Facts col */
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.facts.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.factCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--r-md);
+  padding: 0.9rem 1rem;
+  transition: border-color var(--t-fast), transform var(--t-fast);
+}
+
+.factCard:hover {
+  border-color: var(--clr-accent);
+  transform: translateX(4px);
+}
+
+.factEmoji {
+  font-size: 1.1rem;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.factLabel {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--clr-ink-3);
+  margin-bottom: 0.2rem;
+}
+
+.factValue {
+  font-size: 0.88rem;
+  color: var(--clr-ink);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .body {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
